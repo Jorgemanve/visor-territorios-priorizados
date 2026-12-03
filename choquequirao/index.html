@@ -31,7 +31,7 @@ button:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
 .stop p{margin:0;color:var(--muted)}
 .stop .src{margin-top:10px;font-size:13px;border-top:1px solid var(--line);padding-top:8px}
 .back.top{min-height:32px;font-size:13.5px;padding:0 10px;margin:0 0 8px}
-body.sum .nav,body.sum .prof,body.sum #all{display:none}
+body.sum .nav,body.sum .prof{display:none}
 @media(min-width:761px){body.sum .legend{bottom:16px}}
 .sum-tot{font-size:15px;color:var(--muted);margin:2px 0 10px}.sum-tot b{font:700 38px "Barlow Condensed",Barlow,sans-serif;color:var(--ink);margin-right:4px}
 .via{border-top:1px solid var(--line);padding:10px 0 6px}
@@ -155,7 +155,7 @@ body.sum .nav,body.sum .prof,body.sum #all{display:none}
 </aside>
 <div class="tools">
  <button id="b3d" type="button">Terreno 3D</button>
- <button id="all" type="button">Ver ruta completa</button>
+ <button id="all" type="button">Acercar al área de estudio</button>
 </div>
 <aside class="cpan" id="cpan" hidden aria-label="Datos del Censo 2025"></aside>
 <div class="legend" id="legend" role="group" aria-label="Recorridos"></div>
@@ -228,7 +228,8 @@ function gains(rt,a,b){const p=rt.prof;if(!p||p.length<2)return null;
 /* ---------- mapa base satelital + relieve ---------- */
 const HAS=!!window.maplibregl;if(!HAS)$('warn').hidden=false;
 /* área de estudio: vista inicial y límite de navegación */
-const AREA=[[-73.106,-13.542],[-72.532,-13.259]],LIMIT=[[-73.30,-13.60],[-72.47,-13.20]];
+/* área de estudio (vista de inicio y botón) y límite de navegación: regiones Cusco y Apurímac completas */
+const AREA=[[-72.975,-13.520],[-72.723,-13.308]],LIMIT=[[-74.6,-16.0],[-69.6,-10.7]];
 const style={version:8,glyphs:'https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf',
  sources:{
   sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:17,
@@ -237,7 +238,7 @@ const style={version:8,glyphs:'https://demotiles.maplibre.org/font/{fontstack}/{
   hs:{type:'raster-dem',tiles:[DEM],tileSize:256,maxzoom:15,encoding:'terrarium'}},
  layers:[{id:'bg',type:'background',paint:{'background-color':'#1b2a22'}},{id:'sat',type:'raster',source:'sat'},
   {id:'hs',type:'hillshade',source:'hs',paint:{'hillshade-exaggeration':.3,'hillshade-shadow-color':'#0b1410'}}]};
-const map=!HAS?null:new maplibregl.Map({container:'map',style,center:[-72.87,-13.41],zoom:11,maxZoom:17,minZoom:9.5,maxBounds:LIMIT,maxPitch:45,attributionControl:{compact:true}});
+const map=!HAS?null:new maplibregl.Map({container:'map',style,center:[-72.87,-13.41],zoom:11,maxZoom:17,minZoom:5.5,maxBounds:LIMIT,maxPitch:45,attributionControl:{compact:true}});
 if(HAS){map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');map.addControl(new maplibregl.ScaleControl({unit:'metric'}),'bottom-right')}
 
 const FC=f=>({type:'FeatureCollection',features:f});
@@ -353,9 +354,11 @@ if(HAS)map.on('load',()=>{
 });
 function pad(){if(narrow())return{top:70,left:30,right:30,bottom:innerHeight*.46+90};
  return{top:80,left:document.querySelector('.side').offsetWidth+60,right:70,bottom:150}}
+function studyView(jump){if(!HAS)return;const w=narrow()?{top:60,left:10,right:10,bottom:innerHeight*.46+80}:{top:20,left:document.querySelector('.side').offsetWidth+30,right:20,bottom:20};
+ const cam=map.cameraForBounds(AREA,{padding:w});if(!cam)return;const o={center:cam.center,zoom:cam.zoom,bearing:0,pitch:S.three?30:0};
+ jump?map.jumpTo(o):map.flyTo({...o,duration:reduce?0:1800,essential:true})}
 function camera(){if(!HAS)return;const P=PTS(),p=P[S.active],rt=RT();
- if(S.first){S.first=false;const w=narrow()?{top:60,left:10,right:10,bottom:innerHeight*.46+80}:{top:20,left:document.querySelector('.side').offsetWidth+30,right:20,bottom:20};
-  const cam=map.cameraForBounds(AREA,{padding:w});if(cam){map.jumpTo({center:cam.center,zoom:cam.zoom,bearing:0,pitch:0});return}}
+ if(S.first){S.first=false;studyView(true);return}
  if(S.sum){const b=new maplibregl.LngLatBounds(),sc=selCoords();(sc||vias().flatMap(v=>v.c)).forEach(([la,lo])=>b.extend([lo,la]));
   const cam=map.cameraForBounds(b,{padding:pad(),maxZoom:sc?15.5:15});
   if(cam)map.flyTo({center:cam.center,zoom:cam.zoom,bearing:0,pitch:S.three?30:0,duration:reduce?0:1800,essential:true});return}
@@ -586,8 +589,7 @@ $('prof').addEventListener('click',e=>{const x=e.clientX-e.currentTarget.getBoun
 /* ---------- navegación ---------- */
 function go(i,overview=false){S.active=Math.max(0,Math.min(PTS().length-1,i));S.overview=overview;
  card();drawProf();markState();setLines();camera();
- if(!$('cpan').hidden){const q=PTS()[S.active];hasCenso(q.n)?openCenso(q.n,{alt:q.alt}):closeCenso()}
- $('all').textContent=overview?'Acercar a la parada':'Ver ruta completa'}
+ if(!$('cpan').hidden){const q=PTS()[S.active];hasCenso(q.n)?openCenso(q.n,{alt:q.alt}):closeCenso()}}
 function render(){stats();markers();keyState();setLines();go(0,true)}
 function pick(r){S.sum=false;document.body.classList.remove('sum');S.r=r;S.active=0;render()}
 /* vías de acceso a pie: distancias totales y por sectores */
@@ -623,7 +625,7 @@ $('stop').addEventListener('click',e=>{if(e.target.closest('[data-sum]'))return 
 $('legend').addEventListener('click',e=>{if(e.target.closest('[data-w]'))return summary();const b=e.target.closest('[data-r]');if(b)pick(+b.dataset.r)});
 $('prev').addEventListener('click',()=>go(S.active-1));
 $('next').addEventListener('click',()=>go(S.active+1));
-$('all').addEventListener('click',()=>go(S.active,!S.overview));
+$('all').addEventListener('click',()=>studyView(false));
 function mode3d(){if(!HAS||!CG)return;map.setTerrain(S.three?{source:'dem',exaggeration:S.ex}:null);
  map.setLayoutProperty('act-cable','visibility',S.three?'none':'visible');
  const air=S.three?['!=',['get','kind'],'cable']:true;for(const l of ['act-case','done'])map.setFilter(l,S.three?air:null);
