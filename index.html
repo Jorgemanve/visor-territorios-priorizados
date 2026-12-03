@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visor de territorios priorizados</title>
+<meta name="description" content="Visores de Choquequirao, Santa Rosa de Loreto y la cuenca del Nanay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E1714;--card:#15211D;--ink:#F2EEE3;--ink2:#C9D2CC;--ink3:#A9B5AE;--line:rgb(255 255 255/.14)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1280px;margin:0 auto;padding:64px 24px 40px;display:flex;flex-direction:column;gap:52px;min-height:100vh}
+header{max-width:860px;display:flex;flex-direction:column;gap:18px}
+header .bar{width:56px;height:4px;border-radius:2px;background:linear-gradient(90deg,#E3952C 0 33%,#EF6A4C 33% 66%,#5AA6EE 66%)}
+h1{margin:0;font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:clamp(40px,5.6vw,72px);line-height:1.03;letter-spacing:-.02em}
+header p{margin:0;font-size:clamp(17px,1.6vw,20px);color:var(--ink2);max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:24px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-4px);border-color:rgb(255 255 255/.36);box-shadow:0 18px 40px -20px rgb(0 0 0/.7)}
+.card:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.art{height:210px;position:relative;overflow:hidden}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.art .cap{position:absolute;font-size:12px;color:var(--ink);background:rgb(14 23 20/.7);padding:3px 8px;border-radius:6px}
+.body{padding:26px 26px 22px;display:flex;flex-direction:column;gap:12px;flex-grow:1}
+.kick{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+h2{margin:0;font-family:Archivo,Inter,sans-serif;font-weight:700;font-size:26px;line-height:1.17}
+.body p{margin:0;font-size:15px;color:#B9C4BE}
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px}
+.kpi b{display:block;font-family:Archivo,sans-serif;font-size:25px;font-weight:700;line-height:1.2}
+.kpi span{font-size:13px;color:var(--ink3)}
+.go{margin-top:auto;padding-top:16px;border-top:1px solid rgb(255 255 255/.1);display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:15px}
+.go i{width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;color:var(--bg);transition:transform .2s ease}
+.card:hover .go i{transform:translateX(4px)}
+.c1 .kick{color:#E3952C}.c1 .go i{background:#E3952C}.c1 .art{background:#1F2A1E}
+.c2 .kick{color:#EF6A4C}.c2 .go i{background:#EF6A4C}.c2 .art{background:#2A1C19}
+.c3 .kick{color:#5AA6EE}.c3 .go i{background:#5AA6EE}.c3 .art{background:#142430}
+footer{margin-top:auto;display:flex;flex-direction:column;gap:18px;border-top:1px solid rgb(255 255 255/.12);padding-top:28px}
+.logos{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:28px 48px;background:#fff;border-radius:14px;padding:18px 28px}
+.logos img{display:block;height:auto}
+.logos .gfp{width:92px}.logos .seco{width:236px}.logos .basel{width:216px}
+footer p{margin:0;font-size:13px;color:var(--ink3);text-align:center}
+@media (max-width:560px){.wrap{padding:40px 16px 28px;gap:36px}.art{height:170px}}
+@media (prefers-reduced-motion:reduce){.card,.go i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+<div class="bar" aria-hidden="true"></div>
+<h1>Visor de territorios priorizados</h1>
+<p>Tres territorios del Perú, analizados con información oficial para apoyar la toma de decisiones. Seleccione un visor para comenzar.</p>
+</header>
+
+<main class="grid">
+
+<a class="card c1" href="choquequirao/index.html">
+<div class="art">
+<svg viewBox="0 0 400 210" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 66 L40 68 L80 114 L120 152 L150 176 L175 142 L200 112 L230 92 L260 66 L300 60 L340 38 L400 34 L400 210 L0 210 Z" fill="#E3952C" opacity=".16"/>
+<path d="M0 66 L40 68 L80 114 L120 152 L150 176 L175 142 L200 112 L230 92 L260 66 L300 60 L340 38 L400 34" fill="none" stroke="#E3952C" stroke-width="3" stroke-dasharray="8 6"/>
+<circle cx="40" cy="68" r="6" fill="#E3952C"/><circle cx="150" cy="176" r="5" fill="#F2EEE3"/><circle cx="340" cy="38" r="7" fill="#E3952C"/>
+</svg>
+<span class="cap" style="left:20px;bottom:14px">Perfil: Capuliyoc → río Apurímac → Choquequirao</span>
+</div>
+<div class="body">
+<div class="kick">01 · Apurímac · Cusco</div>
+<h2>Rutas de acceso a Choquequirao</h2>
+<p>Vías a pie y en vehículo, teleférico proyectado y condiciones de vida de los centros poblados del camino.</p>
+<div class="kpi"><div><b>61.8 km</b><span>en 4 vías de acceso</span></div><div><b>12</b><span>centros poblados</span></div></div>
+<div class="go"><span>Explorar la ruta</span><i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div>
+</div>
+</a>
+
+<a class="card c2" href="santa-rosa/index.html">
+<div class="art">
+<svg viewBox="0 0 400 210" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 144 C80 134 140 116 200 108 C260 100 330 106 400 92" fill="none" stroke="#EF6A4C" stroke-width="10" opacity=".55"/>
+<path d="M200 108 L200 0" stroke="#F2EEE3" stroke-width="1.5" stroke-dasharray="4 6" opacity=".7"/>
+<path d="M200 108 L60 210" stroke="#F2EEE3" stroke-width="1.5" stroke-dasharray="4 6" opacity=".7"/>
+<circle cx="200" cy="108" r="9" fill="#EF6A4C"/>
+<text x="214" y="64" fill="#F2EEE3" font-size="13" font-family="Inter,sans-serif">Colombia</text>
+<text x="250" y="184" fill="#F2EEE3" font-size="13" font-family="Inter,sans-serif">Brasil</text>
+<text x="40" y="192" fill="#F2EEE3" font-size="13" font-family="Inter,sans-serif">Perú</text>
+</svg>
+<span class="cap" style="left:20px;top:14px">Río Amazonas · triple frontera</span>
+</div>
+<div class="body">
+<div class="kick">02 · Loreto · Mariscal Ramón Castilla</div>
+<h2>Santa Rosa de Loreto, en la triple frontera</h2>
+<p>Distrito creado en 2025 en el límite con Colombia y Brasil: servicios básicos, anemia y aprendizajes.</p>
+<div class="kpi"><div><b>4,326</b><span>habitantes</span></div><div><b>79 de 100</b><span>sin agua potable</span></div></div>
+<div class="go"><span>Ver la frontera</span><i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div>
+</div>
+</a>
+
+<a class="card c3" href="nanay/index.html">
+<div class="art">
+<svg viewBox="0 0 400 210" preserveAspectRatio="none" aria-hidden="true">
+<path d="M-10 38 C40 18 60 86 110 76 C160 66 150 134 210 124 C270 114 260 182 320 162 C360 150 380 172 410 168" fill="none" stroke="#5AA6EE" stroke-width="7" opacity=".8"/>
+<path d="M-10 38 C40 18 60 86 110 76 C160 66 150 134 210 124" fill="none" stroke="#EF6A4C" stroke-width="3"/>
+<circle cx="350" cy="160" r="8" fill="#F2EEE3"/>
+</svg>
+<span class="cap" style="right:20px;bottom:14px">Río Nanay → Iquitos</span>
+</div>
+<div class="body">
+<div class="kick">03 · Loreto · Maynas</div>
+<h2>La cuenca del Nanay, fuente de agua de Iquitos</h2>
+<p>La cuenca que abastece a Iquitos, frente a la minería ilegal, la pérdida de bosque y las brechas de servicios.</p>
+<div class="kpi"><div><b>+500 mil</b><span>personas abastecidas</span></div><div><b>421</b><span>dragas registradas</span></div></div>
+<div class="go"><span>Recorrer la cuenca</span><i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div>
+</div>
+</a>
+
+</main>
+
+<footer>
+<div class="logos">
+<img class="gfp" src="assets/logo-gfp.png" alt="Programa GFP Subnacional: Suiza apoyando al Perú" width="200" height="160">
+<img class="seco" src="assets/logo-seco.png" alt="Embajada de Suiza en el Perú, Secretaría de Estado para Asuntos Económicos SECO" width="408" height="160">
+<img class="basel" src="assets/logo-basel.png" alt="Basel Institute on Governance" width="504" height="110">
+</div>
+<p>Fuentes principales: Censo 2025 (INEI), GEOPERÚ, SIEN-HIS (Minsa), ECE (Minedu), Geobosques (MINAM) y estudio de preinversión de Choquequirao.</p>
+</footer>
+
+</div>
+</body>
+</html>
